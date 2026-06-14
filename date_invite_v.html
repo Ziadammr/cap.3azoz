@@ -1,0 +1,252 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#fff5f8;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.page{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#fff;border-radius:32px;padding:36px 32px;max-width:420px;width:100%;text-align:center;border:2px solid #ffd6e7;box-shadow:0 8px 40px rgba(255,100,150,.13);position:relative}
+.snoopy-area{margin:0 auto 4px;width:150px;height:150px}
+.tulip-row{display:flex;justify-content:center;gap:6px;margin:10px 0 18px}
+.tulip{animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+.tulip:nth-child(2){animation-delay:.4s;animation-duration:3.6s}
+.tulip:nth-child(3){animation-delay:.9s;animation-duration:2.9s}
+.tulip:nth-child(4){animation-delay:1.3s;animation-duration:3.3s}
+.tulip:nth-child(5){animation-delay:.6s;animation-duration:3.8s}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.h1{font-family:'Pacifico',cursive;font-size:26px;color:#e8527a;margin-bottom:8px;line-height:1.35}
+.sub{font-size:15px;color:#b07090;margin-bottom:28px;line-height:1.6}
+.btn-zone{height:64px;position:relative;display:flex;align-items:center;justify-content:center}
+.yes-btn{background:#e8527a;color:#fff;border:none;padding:14px 38px;border-radius:50px;font-size:18px;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;box-shadow:0 4px 18px rgba(232,82,122,.35);transition:transform .15s,box-shadow .15s;position:relative;z-index:2}
+.yes-btn:hover{transform:scale(1.07) translateY(-2px);box-shadow:0 8px 24px rgba(232,82,122,.45)}
+.yes-btn:active{transform:scale(.96)}
+.no-btn{background:#fff;color:#e8527a;border:2px solid #f5b8d0;padding:13px 30px;border-radius:50px;font-size:17px;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;white-space:nowrap;position:absolute;z-index:1;transition:none;user-select:none;-webkit-user-select:none}
+.hint{margin-top:16px;font-size:12px;color:#d4a0b8}
+.screen{display:none}
+.screen.on{display:block}
+.pop{animation:popIn .45s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.form-label{font-size:12px;font-weight:800;color:#c06090;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:5px;text-align:left}
+.form-input{width:100%;padding:11px 14px;border:2px solid #f0c0d8;border-radius:14px;font-size:15px;font-family:'Nunito',sans-serif;color:#7a3a5a;background:#fff8fb;outline:none;transition:border-color .2s;margin-bottom:12px}
+.form-input:focus{border-color:#e8527a}
+.confirm-btn{width:100%;background:#e8527a;color:#fff;border:none;padding:15px;border-radius:20px;font-size:17px;font-family:'Nunito',sans-serif;font-weight:900;cursor:pointer;margin-top:4px;box-shadow:0 4px 18px rgba(232,82,122,.3);transition:transform .15s}
+.confirm-btn:hover{transform:translateY(-2px)}
+.confirm-btn:active{transform:scale(.97)}
+.detail-box{background:#fff0f6;border:1.5px solid #f0c0d8;border-radius:18px;padding:16px;margin:14px 0;text-align:left}
+.detail-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px;color:#8b4570;font-weight:700}
+.paw{position:fixed;pointer-events:none;font-size:16px;opacity:.4;z-index:9999;animation:pawFade 2s ease-out forwards}
+@keyframes pawFade{0%{opacity:.5}100%{opacity:0}}
+.confetti-p{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:9999;animation:cFall linear forwards}
+@keyframes cFall{0%{opacity:1;transform:translateY(-10px) rotate(0)}100%{opacity:0;transform:translateY(100vh) rotate(600deg)}}
+.bg-hearts{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:0}
+.bh{position:absolute;opacity:.12;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(100vh);opacity:0}10%{opacity:.12}90%{opacity:.12}100%{transform:translateY(-80px);opacity:0}}
+</style>
+
+<div class="bg-hearts" id="bgH"></div>
+
+<div class="page">
+  <div class="card" id="card">
+
+    <div class="screen on" id="s1">
+      <div class="snoopy-area">
+        <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="18,92 75,54 132,92" fill="#e8527a"/>
+          <rect x="22" y="92" width="106" height="50" rx="5" fill="#c8304a"/>
+          <rect x="55" y="112" width="30" height="30" rx="4" fill="#8b1a2a"/>
+          <text x="75" y="106" text-anchor="middle" font-size="8.5" fill="white" font-family="Nunito" font-weight="900">SNOOPY</text>
+          <ellipse cx="75" cy="65" rx="36" ry="15" fill="white" stroke="#e8e8e8" stroke-width="1"/>
+          <ellipse cx="90" cy="61" rx="11" ry="7.5" fill="#222"/>
+          <ellipse cx="56" cy="67" rx="7.5" ry="5.5" fill="#222"/>
+          <circle cx="107" cy="56" r="19" fill="white" stroke="#e8e8e8" stroke-width="1"/>
+          <ellipse cx="99" cy="44" rx="7" ry="13" fill="#222" transform="rotate(-15,99,44)"/>
+          <path d="M102,53 Q106,51 110,53" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="116" cy="57" rx="4.5" ry="3.5" fill="#222"/>
+          <path d="M112,62 Q116,66 120,62" stroke="#c06060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="112" cy="61" rx="4.5" ry="2.5" fill="#ffb0c0" opacity=".55"/>
+          <ellipse cx="97" cy="69" rx="11" ry="5.5" fill="white" stroke="#e8e8e8" stroke-width="1"/>
+          <path d="M42,63 Q28,51 33,38" stroke="#222" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <circle cx="128" cy="30" r="13" fill="#ffe0ec" stroke="#f0a0c0" stroke-width="1.5"/>
+          <text x="128" y="35" text-anchor="middle" font-size="14">🌷</text>
+          <circle cx="118" cy="39" r="2.8" fill="#f5b8d0"/>
+          <circle cx="123" cy="34" r="1.8" fill="#f5b8d0"/>
+        </svg>
+      </div>
+
+      <div class="tulip-row">
+        <svg class="tulip" width="26" height="52" viewBox="0 0 26 52"><rect x="11" y="30" width="4" height="22" rx="2" fill="#5a9e5a"/><path d="M6,30 Q13,6 20,30 Q13,22 6,30Z" fill="#e8527a"/></svg>
+        <svg class="tulip" width="26" height="52" viewBox="0 0 26 52"><rect x="11" y="30" width="4" height="22" rx="2" fill="#4a8e4a"/><path d="M6,30 Q13,5 20,30 Q13,22 6,30Z" fill="#9b59b6"/></svg>
+        <svg class="tulip" width="30" height="58" viewBox="0 0 30 58"><rect x="13" y="34" width="4" height="24" rx="2" fill="#6aae5a"/><path d="M8,34 Q15,6 22,34 Q15,26 8,34Z" fill="#ff6b9d"/></svg>
+        <svg class="tulip" width="26" height="52" viewBox="0 0 26 52"><rect x="11" y="30" width="4" height="22" rx="2" fill="#4a8e4a"/><path d="M6,30 Q13,5 20,30 Q13,22 6,30Z" fill="#e74c3c"/></svg>
+        <svg class="tulip" width="26" height="52" viewBox="0 0 26 52"><rect x="11" y="30" width="4" height="22" rx="2" fill="#5a9e5a"/><path d="M6,30 Q13,6 20,30 Q13,22 6,30Z" fill="#e8527a"/></svg>
+      </div>
+
+      <div class="h1">Will you go on a date with me? 🌷</div>
+      <div class="sub">I promise it'll be the cutest day ever 🐾<br>Snoopy approves! 💕</div>
+
+      <div class="btn-zone" id="bzone">
+        <button class="yes-btn" onclick="handleYes()">Yes! 💕</button>
+        <button class="no-btn" id="noBtn">No 🙅</button>
+      </div>
+      <div class="hint">🐾 paw-sitively your best decision 🐾</div>
+    </div>
+
+    <div class="screen" id="s2">
+      <div class="pop">
+        <div style="font-size:52px;margin-bottom:6px">🎉</div>
+        <div class="h1">Yay!! She said yes! 💕</div>
+        <div class="sub" style="margin-bottom:18px">Now let's plan the perfect day~</div>
+        <label class="form-label">📍 Where are we going?</label>
+        <input class="form-input" id="locIn" type="text" placeholder="e.g. Zamalek, Cairo Opera..."/>
+        <label class="form-label">📅 Pick a date</label>
+        <input class="form-input" id="dateIn" type="date"/>
+        <label class="form-label">⏰ What time?</label>
+        <input class="form-input" id="timeIn" type="time"/>
+        <button class="confirm-btn" onclick="confirmDate()">Confirm our date! 🌷</button>
+      </div>
+    </div>
+
+    <div class="screen" id="s3">
+      <div class="pop">
+        <div style="font-size:56px;margin-bottom:8px">🎊</div>
+        <div class="h1">It's a date! 💕</div>
+        <p style="color:#b07090;font-size:14px;margin-bottom:4px">Snoopy is SO excited! 🐾</p>
+        <div class="detail-box">
+          <div class="detail-row">📍 <span id="cLoc"></span></div>
+          <div class="detail-row">📅 <span id="cDate"></span></div>
+          <div class="detail-row">⏰ <span id="cTime"></span></div>
+        </div>
+        <div style="font-size:13px;color:#c090b0;line-height:2">🐾 Can't wait to see you 🐾<br>🌷 🌷 🌷 🌷 🌷</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '201068735886';
+const COLORS = ['#ff6b9d','#e8527a','#f9ca24','#a29bfe','#74b9ff','#55efc4','#fd79a8'];
+
+const bgH = document.getElementById('bgH');
+['💕','🌷','🐾','💗','✿','♡'].forEach((s,i)=>{
+  for(let j=0;j<3;j++){
+    const d=document.createElement('span');
+    d.className='bh'; d.textContent=s;
+    d.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*14}px;animation-duration:${9+Math.random()*11}s;animation-delay:${Math.random()*12}s`;
+    bgH.appendChild(d);
+  }
+});
+
+const card = document.getElementById('card');
+const noBtn = document.getElementById('noBtn');
+const bzone = document.getElementById('bzone');
+
+let noFixed = false;
+let noW, noH;
+
+function initNo(){
+  noW = noBtn.offsetWidth;
+  noH = noBtn.offsetHeight;
+}
+
+function getRandPos(){
+  const cr = card.getBoundingClientRect();
+  const margin = 16;
+  const maxX = cr.width  - noW  - margin*2;
+  const maxY = cr.height - noH  - margin*2;
+  return {
+    x: cr.left + margin + Math.random()*maxX,
+    y: cr.top  + margin + Math.random()*maxY
+  };
+}
+
+function moveNo(){
+  if(!noFixed){
+    initNo();
+    const cr = card.getBoundingClientRect();
+    const nr = noBtn.getBoundingClientRect();
+    noBtn.style.cssText += `;position:fixed;left:${nr.left}px;top:${nr.top}px;margin:0;`;
+    noFixed = true;
+  }
+  const p = getRandPos();
+  noBtn.style.transition = 'left .35s cubic-bezier(.25,.46,.45,.94),top .35s cubic-bezier(.25,.46,.45,.94)';
+  noBtn.style.left = p.x+'px';
+  noBtn.style.top  = p.y+'px';
+  spawnPaw(p.x, p.y);
+}
+
+noBtn.addEventListener('mouseenter', moveNo);
+noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+noBtn.addEventListener('click', (e)=>{ e.preventDefault(); moveNo(); });
+
+function spawnPaw(x,y){
+  const p=document.createElement('div');
+  p.className='paw'; p.textContent='🐾';
+  p.style.cssText=`left:${x}px;top:${y}px`;
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),2200);
+}
+
+function confetti(){
+  for(let i=0;i<70;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');
+      c.className='confetti-p';
+      c.style.cssText=`left:${Math.random()*100}vw;background:${COLORS[Math.floor(Math.random()*COLORS.length)]};width:${6+Math.random()*9}px;height:${6+Math.random()*9}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.6+Math.random()*2.2}s;animation-delay:${Math.random()*.6}s`;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),4000);
+    }, i*25);
+  }
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+}
+
+function handleYes(){
+  confetti();
+  noBtn.remove();
+  show('s2');
+  document.getElementById('dateIn').min = new Date().toISOString().split('T')[0];
+}
+
+function fmtDate(v){
+  if(!v) return null;
+  const d = new Date(v+'T00:00:00');
+  return d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+function fmtTime(v){
+  if(!v) return null;
+  const [h,m]=v.split(':');
+  const ampm=+h>=12?'PM':'AM';
+  return (+h%12||12)+':'+m+' '+ampm;
+}
+
+function confirmDate(){
+  const loc  = document.getElementById('locIn').value.trim()  || 'Somewhere special ✨';
+  const dateV= document.getElementById('dateIn').value;
+  const timeV= document.getElementById('timeIn').value;
+
+  if(!dateV || !timeV){
+    const missing = !dateV ? document.getElementById('dateIn') : document.getElementById('timeIn');
+    missing.style.borderColor='#e8527a';
+    missing.focus();
+    setTimeout(()=>missing.style.borderColor='#f0c0d8',1800);
+    return;
+  }
+
+  const dateStr = fmtDate(dateV);
+  const timeStr = fmtTime(timeV);
+
+  document.getElementById('cLoc').textContent  = loc;
+  document.getElementById('cDate').textContent = dateStr;
+  document.getElementById('cTime').textContent = timeStr;
+
+  const msg = `Hey! 💕 I accepted the date invite! 🌷\n\n📍 Place: ${loc}\n📅 Date: ${dateStr}\n⏰ Time: ${timeStr}\n\nSee you soon! 🐾`;
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+  confetti();
+  show('s3');
+  setTimeout(()=>{ window.open(waUrl,'_blank'); }, 800);
+}
+</script>
